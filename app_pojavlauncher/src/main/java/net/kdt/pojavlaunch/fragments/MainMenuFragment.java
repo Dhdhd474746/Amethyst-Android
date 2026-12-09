@@ -71,6 +71,9 @@ public class MainMenuFragment extends Fragment {
         } else mInstallJarButton.setOnClickListener(v -> hasNoOnlineProfileDialog(requireActivity()));
         mEditProfileButton.setOnClickListener(v -> mVersionSpinner.openProfileEditor(requireActivity()));
 
+        view.findViewById(R.id.mods_button).setOnClickListener(v -> Tools.swapFragment(requireActivity(), ProfileTypeSelectFragment.class, "ProfileTypeSelectFragment", null));
+        view.findViewById(R.id.modpacks_button).setOnClickListener(v -> Tools.swapFragment(requireActivity(), SearchModFragment.class, "SearchModFragment", null));
+
         mPlayButton.setOnClickListener(v -> {
             if (Tools.hasMods("sodium") && !(LauncherPreferences.DEFAULT_PREF.getBoolean("sodium_override", false))) {
                 AlertDialog sodiumWarningDialog = new AlertDialog.Builder(requireContext())
@@ -88,7 +91,7 @@ public class MainMenuFragment extends Fragment {
         mShareLogsButton.setOnClickListener((v) -> shareLog(requireContext()));
 
         mOpenDirectoryButton.setOnClickListener((v)-> {
-            if (Tools.isDemoProfile(v.getContext())){ // Say a different message when on demo profile since they might see the hidden demo folder
+            if (Tools.isDemoProfile(v.getContext())){ // Say a different message when on demo profile since they might
                 hasNoOnlineProfileDialog(getActivity(), getString(R.string.demo_unsupported), getString(R.string.change_account));
             } else if (!hasOnlineProfile()) { // Otherwise display the generic pop-up to log in
                 hasNoOnlineProfileDialog(requireActivity());
