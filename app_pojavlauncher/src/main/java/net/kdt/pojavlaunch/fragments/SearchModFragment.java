@@ -1,4 +1,4 @@
-package net.kdt.pojavlauh.fragments;
+package net.kdt.pojavlaunch.fragments;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
@@ -9,7 +9,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ProgressBar;
-import android.widget.Texttru;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
